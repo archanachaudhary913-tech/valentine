@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine for Aryan</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Comic Sans MS", cursive;
+    background-color: #ffe6ec;
+    background-image:
+      radial-gradient(circle, rgba(255,0,0,0.25) 18%, transparent 18%),
+      radial-gradient(circle, rgba(255,0,0,0.25) 18%, transparent 18%);
+    background-size: 60px 60px;
+    background-position: 0 0, 30px 30px;
+  }
+
+  .bow {
+    position: absolute;
+    font-size: 30px;
+    animation: float 6s linear infinite;
+  }
+
+  @keyframes float {
+    from { transform: translateY(110vh); opacity: 1; }
+    to { transform: translateY(-120vh); opacity: 0; }
+  }
+
+  .card {
+    background: white;
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    text-align: center;
+    z-index: 2;
+    position: relative;
+  }
+
+  h1 {
+    color: #ff4d6d;
+  }
+
+  p {
+    color: #ff6f91;
+    font-size: 18px;
+  }
+
+  button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  #yesBtn {
+    background: #ff5c8a;
+    color: white;
+  }
+
+  #noBtn {
+    background: #ffd6e0;
+    color: #ff4d6d;
+    position: absolute;
+  }
+
+  .heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 26px;
+    animation: rise linear forwards;
+  }
+
+  @keyframes rise {
+    to {
+      transform: translateY(-120vh);
+      opacity: 0;
+    }
+  }
+
+  .hug {
+    font-size: 90px;
+    animation: hug 1s infinite alternate;
+  }
+
+  @keyframes hug {
+    from { transform: scale(1); }
+    to { transform: scale(1.15); }
+  }
+
+  .kiss {
+    font-size: 50px;
+    animation: kiss 0.6s infinite alternate;
+  }
+
+  @keyframes kiss {
+    from { transform: translateX(-6px); }
+    to { transform: translateX(6px); }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <h1>🎀 Aryan, will you be my Valentine? ❤️</h1>
+  <p>I made this just for you 🥺💖</p>
+
+  <button id="yesBtn" onclick="yes()">Yes 💕</button>
+  <button id="noBtn" onclick="moveNo()">No 🙃</button>
+</div>
+
+<script>
+  let yesScale = 1;
+
+  function moveNo() {
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+
+    noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 100) + "px";
+
+    yesScale += 0.25;
+    yesBtn.style.transform = `scale(${yesScale})`;
+  }
+
+  function yes() {
+    document.getElementById("card").innerHTML = `
+      <h1>thank you baby, i love you 💖</h1>
+      <div class="hug">🤗</div>
+      <div class="kiss">💋 💋 💋</div>
+    `;
+
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }, 200);
+  }
+
+  // floating bows & hearts
+  setInterval(() => {
+    const item = document.createElement("div");
+    item.className = "bow";
+    item.innerText = Math.random() > 0.5 ? "🎀" : "❤️";
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.animationDuration = (4 + Math.random() * 4) + "s";
+    document.body.appendChild(item);
+    setTimeout(() => item.remove(), 8000);
+  }, 350);
+</script>
+
+</body>
+</html>
